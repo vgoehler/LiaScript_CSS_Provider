@@ -2,7 +2,8 @@ name: Build CSS
 
 on:
   push:
-    branches: ["**"]
+    # release.yml handles main; this workflow validates feature branches
+    branches-ignore: [main]
     paths:
       - "src/**"
       - "package.json"

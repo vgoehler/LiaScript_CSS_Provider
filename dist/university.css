@@ -1,0 +1,482 @@
+@charset "UTF-8";
+.flex-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 20px;
+}
+
+.flex-child {
+  flex: 4;
+  margin-right: 20px;
+  min-width: 200px;
+}
+
+.flex-child-1 {
+  flex: 1;
+  margin-right: 20px;
+  min-width: 200px;
+}
+
+.flex-child-2 {
+  flex: 2;
+  margin-right: 20px;
+  min-width: 200px;
+}
+
+.flex-child-3 {
+  flex: 3;
+  margin-right: 20px;
+  min-width: 200px;
+}
+
+.flex-child-4 {
+  flex: 4;
+  margin-right: 20px;
+  min-width: 200px;
+}
+
+@media (max-width: 600px) {
+  .flex-child-1 {
+    flex: 100%;
+    margin-right: 0;
+    min-width: 200px;
+  }
+  .flex-child-2 {
+    flex: 100%;
+    margin-right: 0;
+    min-width: 200px;
+  }
+  .flex-child-3 {
+    flex: 100%;
+    margin-right: 0;
+    min-width: 200px;
+  }
+  .flex-child-4 {
+    flex: 100%;
+    margin-right: 0;
+    min-width: 200px;
+  }
+}
+.colorbox {
+  min-width: 400px;
+  width: 30%;
+  padding: 12px;
+  border-radius: 6px;
+  margin: 10px;
+  color: var(--color-text);
+  border: 1px solid rgba(var(--box-accent-rgb), 0.3);
+  border-left: 5px solid rgba(var(--box-accent-rgb), 1);
+}
+
+.colorbox__title {
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  margin-bottom: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 2rem;
+  letter-spacing: 0.5px;
+  color: rgb(var(--box-accent-rgb));
+  background: rgba(var(--box-accent-rgb), 0.15);
+  display: flex;
+  align-items: center;
+}
+
+.colorbox--info {
+  --box-accent-rgb: var(--box-info-accent);
+  background: rgb(var(--box-info-bg));
+}
+
+.colorbox--steps {
+  --box-accent-rgb: var(--box-steps-accent);
+  background: rgb(var(--box-steps-bg));
+}
+
+.colorbox--pros {
+  --box-accent-rgb: var(--box-pros-accent);
+  background: rgb(var(--box-pros-bg));
+}
+
+.colorbox--cons {
+  --box-accent-rgb: var(--box-cons-accent);
+  background: rgb(var(--box-cons-bg));
+}
+
+.colorbox--danger,
+.colorbox--warning {
+  width: auto;
+}
+
+.colorbox--danger .colorbox__title::before {
+  content: "⚠️";
+  margin-right: 0.5em;
+  font-size: 1.1em;
+}
+
+.colorbox--warning .colorbox__title::before {
+  content: "🧭";
+  margin-right: 0.5em;
+  font-size: 1.1em;
+}
+
+.colorbox--orange {
+  background: rgb(var(--course-steps-bg-rgb));
+}
+
+.colorbox--orange > .colorbox__title {
+  background: rgb(var(--course-steps-title-bg-rgb));
+}
+
+.colorbox--light-orange {
+  background: rgb(var(--course-steps-light-bg-rgb));
+}
+
+.colorbox--light-orange > .colorbox__title {
+  background: rgb(var(--course-steps-light-title-bg-rgb));
+}
+
+.colorbox--blue {
+  background: rgb(var(--course-hints-bg-rgb));
+}
+
+.colorbox--blue > .colorbox__title {
+  background: rgb(var(--course-hints-title-bg-rgb));
+}
+
+.colorbox--light-blue {
+  background: rgb(var(--course-but-bg-rgb));
+}
+
+.colorbox--light-blue > .colorbox__title {
+  background: rgb(var(--course-but-title-bg-rgb));
+}
+
+.colorbox--hints {
+  background: rgb(var(--course-hints-bg-rgb));
+}
+
+.colorbox--hints > .colorbox__title {
+  background: rgb(var(--course-hints-title-bg-rgb));
+}
+
+.colorbox--but {
+  background: rgb(var(--course-but-bg-rgb));
+}
+
+.colorbox--but > .colorbox__title {
+  background: rgb(var(--course-but-title-bg-rgb));
+}
+
+.colorbox--light-green {
+  background: rgb(var(--course-errorwf-bg-rgb));
+  border: 1px solid rgb(var(--course-errorwf-accent-rgb));
+}
+
+.colorbox--light-green > .colorbox__title {
+  background: rgb(var(--course-errorwf-accent-rgb));
+  color: var(--color-text);
+}
+
+.colorbox--errorwf {
+  background: rgb(var(--course-errorwf-bg-rgb));
+  border: 1px solid rgb(var(--course-errorwf-accent-rgb));
+}
+
+.colorbox--errorwf > .colorbox__title {
+  background: rgb(var(--course-errorwf-accent-rgb));
+  color: var(--color-text);
+}
+
+.colorbox--green {
+  background: rgb(var(--course-batch-bg-rgb));
+  border: 1px solid rgb(var(--course-batch-accent-rgb));
+}
+
+.colorbox--green > .colorbox__title {
+  background: rgb(var(--course-batch-accent-rgb));
+  color: var(--color-text);
+}
+
+.colorbox--batch {
+  background: rgb(var(--course-batch-bg-rgb));
+  border: 1px solid rgb(var(--course-batch-accent-rgb));
+}
+
+.colorbox--batch > .colorbox__title {
+  background: rgb(var(--course-batch-accent-rgb));
+  color: var(--color-text);
+}
+
+.head {
+  font-size: x-large;
+  font-weight: bold;
+}
+
+.subhead {
+  font-size: large;
+  font-weight: bold;
+}
+
+.solution, .question {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.solution::before, .question::before {
+  display: inline-block;
+  width: 1.5em;
+  font-weight: bold;
+  flex-shrink: 0;
+  transform: translateY(0.15rem);
+}
+
+.question::before {
+  content: "❓";
+}
+
+.solution::before {
+  content: "💡";
+}
+
+.image-container {
+  width: 200px;
+  height: 200px;
+  border: 1px solid #ccc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background-color: #f8f8f8;
+}
+.image-container img {
+  width: fit-content;
+  height: fit-content;
+  object-fit: cover;
+  display: block;
+}
+
+.border {
+  border: 3px solid #ddd;
+  border-radius: 15px;
+  padding: 2rem;
+  margin: 2rem 0;
+}
+
+.highlight {
+  color: rgb(0, 38, 255);
+  font-weight: bolder;
+}
+
+.group {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.large {
+  font-size: large;
+}
+
+.bold {
+  font-weight: bolder;
+}
+
+.arrow-list {
+  list-style-type: none;
+  padding-left: 1.5rem;
+}
+.arrow-list li {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 0.5rem;
+}
+.arrow-list li::before {
+  content: "➡";
+  display: inline-block;
+  width: 1.5em;
+  font-weight: bold;
+  flex-shrink: 0;
+  transform: translateY(0.15rem);
+}
+
+.arrows-green li::before {
+  color: rgb(var(--arrow-green));
+}
+
+.arrows-red li::before {
+  color: rgb(var(--arrow-red));
+}
+
+.styled-list {
+  list-style-type: decimal;
+  padding-left: 25px;
+}
+.styled-list li {
+  margin-bottom: 10px;
+}
+.styled-list li::marker {
+  font-weight: bold;
+  color: green;
+}
+
+ul.thumbup li::marker {
+  content: "👍";
+}
+
+ul.thumbup li {
+  font-weight: bold;
+}
+
+ul.checkmark li::marker {
+  content: "✔️ ";
+}
+
+ul.checkmark li {
+  font-weight: bold;
+}
+
+ul.book li::marker {
+  content: "📘 ";
+}
+
+ul.book li {
+  font-weight: bold;
+}
+
+ul.bluefolder li::marker {
+  content: "🟦 ";
+}
+
+ul.bluefolder li {
+  font-weight: bold;
+}
+
+ul.intdes li::marker {
+  content: "👨🏫 ";
+}
+
+ul.intdes li {
+  font-weight: bold;
+}
+
+ul.blueball li::marker {
+  content: "🔵 ";
+}
+
+ul.blueball li {
+  font-weight: bold;
+}
+
+ul.hash li::marker {
+  content: "#️⃣ ";
+}
+
+ul.hash li {
+  font-weight: bold;
+}
+
+ul.checkmark li {
+  font-weight: normal;
+}
+
+.lia-callout {
+  padding: 0.6rem 0.9rem;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.lia-callout--note {
+  background: rgb(var(--course-note-bg-rgb));
+  width: 50%;
+}
+
+.lia-callout--question {
+  background: rgb(var(--box-steps-bg));
+  width: 50%;
+}
+.lia-callout--question::before {
+  content: "❓";
+  margin-right: 0.5em;
+  font-size: 1.1em;
+}
+
+table thead tr th {
+  background-color: rgb(var(--tu-blau)) !important;
+  color: rgb(var(--text-header)) !important;
+}
+
+table tbody tr td:first-child {
+  background-color: rgba(var(--tu-blau), 0.1);
+  border-left: 4px solid rgb(var(--tu-blau));
+  font-weight: bold;
+}
+
+table tbody tr:nth-child(even) {
+  background-color: rgb(var(--row-even));
+}
+
+:root {
+  --box-info-bg: 240, 249, 255;
+  --box-info-accent: 14, 116, 144;
+  --box-steps-bg: 255, 251, 235;
+  --box-steps-accent: 180, 83, 9;
+  --box-pros-bg: 240, 253, 244;
+  --box-pros-accent: 21, 128, 61;
+  --box-cons-bg: 254, 242, 242;
+  --box-cons-accent: 185, 28, 28;
+  --course-hints-bg-rgb: 207, 244, 252;
+  --course-hints-title-bg-rgb: 58, 146, 234;
+  --course-but-bg-rgb: 240, 247, 255;
+  --course-but-title-bg-rgb: 74, 144, 226;
+  --course-note-bg-rgb: 236, 253, 245;
+  --course-errorwf-bg-rgb: 236, 253, 245;
+  --course-errorwf-accent-rgb: 16, 185, 129;
+  --course-batch-bg-rgb: 220, 252, 231;
+  --course-batch-accent-rgb: 5, 150, 105;
+  --course-steps-bg-rgb: 255, 243, 191;
+  --course-steps-title-bg-rgb: 232, 137, 26;
+  --course-steps-light-bg-rgb: 255, 248, 230;
+  --course-steps-light-title-bg-rgb: 245, 176, 65;
+  --arrow-green: 34, 197, 94;
+  --arrow-red: 239, 68, 68;
+  --tu-blau: 0, 74, 154;
+  --row-even: 245, 245, 245;
+  --text-header: 255, 255, 255;
+}
+
+:root.lia-variant-dark {
+  --box-info-bg: 12, 34, 45;
+  --box-info-accent: 34, 211, 238;
+  --box-steps-bg: 38, 28, 0;
+  --box-steps-accent: 251, 191, 36;
+  --box-pros-bg: 10, 30, 18;
+  --box-pros-accent: 74, 222, 128;
+  --box-cons-bg: 40, 15, 15;
+  --box-cons-accent: 248, 113, 113;
+  --course-hints-bg-rgb: 0, 75, 87;
+  --course-hints-title-bg-rgb: 13, 59, 122;
+  --course-but-bg-rgb: 18, 28, 40;
+  --course-but-title-bg-rgb: 35, 82, 150;
+  --course-note-bg-rgb: 22, 38, 32;
+  --course-errorwf-bg-rgb: 22, 38, 32;
+  --course-errorwf-accent-rgb: 52, 211, 153;
+  --course-batch-bg-rgb: 12, 40, 28;
+  --course-batch-accent-rgb: 16, 185, 129;
+  --course-steps-bg-rgb: 85, 65, 0;
+  --course-steps-title-bg-rgb: 153, 81, 0;
+  --course-steps-light-bg-rgb: 60, 50, 20;
+  --course-steps-light-title-bg-rgb: 190, 130, 50;
+  --arrow-green: 74, 222, 128;
+  --arrow-red: 248, 113, 113;
+  --tu-blau: 40, 110, 200;
+  --row-even: 45, 45, 45;
+  --text-header: 255, 255, 255;
+}

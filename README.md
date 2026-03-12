@@ -65,7 +65,9 @@ npm run watch
 
 ## Using a CSS File in LiaScript
 
-Reference the raw GitHub URL in your LiaScript front-matter:
+CSS files are published to the `dist/` folder of this repository and are available via raw GitHub URLs.
+
+### Always latest version
 
 ```markdown
 <!--
@@ -75,6 +77,48 @@ link:   https://raw.githubusercontent.com/vgoehler/LiaScript_CSS_Provider/main/d
 
 # My Course
 ```
+
+### Pinned to a specific release
+
+```markdown
+<!--
+author: Your Name
+link:   https://raw.githubusercontent.com/vgoehler/LiaScript_CSS_Provider/v1.2.3/dist/university.css
+-->
+
+# My Course
+```
+
+See the [Releases page](https://github.com/vgoehler/LiaScript_CSS_Provider/releases) for all available versions.
+
+---
+
+## Versioning
+
+This repository uses a **`MAJOR.MINOR.PATCH`** version stored in the `VERSION` file.
+
+| Part | How it changes |
+|---|---|
+| **PATCH** | Auto-incremented by CI every time CSS source (`src/`) changes are pushed to `main` |
+| **MINOR** | Set **manually** by editing `VERSION` before pushing (e.g., `1.0.5` → `1.1.0`) |
+| **MAJOR** | Set **manually** by editing `VERSION` before pushing (e.g., `1.2.3` → `2.0.0`) |
+
+Every version change on `main` automatically creates a git tag (`v1.2.3`) and a GitHub Release with the compiled CSS files attached.
+
+### Bumping versions locally
+
+```bash
+# Auto-increment patch (same as what CI does)
+make bump-patch     # e.g., 1.0.3 → 1.0.4
+
+# Set a new minor version (resets patch to 0)
+make bump-minor     # e.g., 1.0.4 → 1.1.0
+
+# Set a new major version (resets minor and patch)
+make bump-major     # e.g., 1.1.0 → 2.0.0
+```
+
+After running a bump, commit the `VERSION` file and push to `main`. CI will build the CSS and create a tagged release automatically.
 
 ---
 
@@ -96,10 +140,12 @@ LiaScript_CSS_Provider/
 │       ├── university.scss     # University theme entry point
 │       ├── vocational.scss     # Vocational theme entry point
 │       └── n8n.scss            # n8n course theme entry point
-├── dist/                       # Compiled CSS output (git-ignored)
+├── dist/                       # Compiled CSS output (committed, updated by CI)
+├── VERSION                     # Semver version file (MAJOR.MINOR.PATCH)
 ├── Makefile
 ├── package.json
-└── .github/workflows/build.yml # CI: compile on every push
+├── .github/workflows/build.yml    # CI: validate SCSS on feature branches / PRs
+└── .github/workflows/release.yml # CI: auto-version, build, tag & release on main
 ```
 
 ---

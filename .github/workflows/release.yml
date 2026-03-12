@@ -1,0 +1,103 @@
+name: Release CSS
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "VERSION"
+      - "package.json"
+      - "Makefile"
+
+jobs:
+  release:
+    name: Build, Version & Release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # fetch-depth 2 lets us diff HEAD~1 to detect what changed
+          fetch-depth: 2
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Determine version
+        id: version
+        run: |
+          # Detect whether VERSION was manually changed in this push.
+          # If only src/** changed (no manual VERSION edit), auto-bump patch.
+          VERSION_CHANGED=$(git diff --name-only HEAD~1 HEAD | grep -c '^VERSION$' || true)
+          SRC_CHANGED=$(git diff --name-only HEAD~1 HEAD | grep -c '^src/' || true)
+
+          CURRENT=$(cat VERSION | tr -d '[:space:]')
+          MAJOR=$(echo "$CURRENT" | cut -d. -f1)
+          MINOR=$(echo "$CURRENT" | cut -d. -f2)
+          PATCH=$(echo "$CURRENT" | cut -d. -f3)
+
+          if [ "$VERSION_CHANGED" = "0" ] && [ "$SRC_CHANGED" -gt 0 ]; then
+            # Auto-bump patch: only src/ changed, VERSION was not manually edited
+            NEW_VERSION="$MAJOR.$MINOR.$((PATCH + 1))"
+            echo "$NEW_VERSION" > VERSION
+            echo "Patch auto-bumped: $CURRENT → $NEW_VERSION"
+          else
+            # Use the version as-is (manual major/minor bump, or combined change)
+            NEW_VERSION="$CURRENT"
+            echo "Using manually set version: $NEW_VERSION"
+          fi
+
+          echo "version=$NEW_VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=v$NEW_VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Build all themes
+        run: npm run build
+
+      - name: Commit dist/ and VERSION, create tag
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add dist/ VERSION
+          if git diff --cached --quiet; then
+            echo "Nothing new to commit; tagging current HEAD."
+          else
+            git commit -m "chore: release ${{ steps.version.outputs.tag }}"
+          fi
+          git tag "${{ steps.version.outputs.tag }}"
+          git push origin main --follow-tags
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: "${{ steps.version.outputs.tag }}"
+          body: |
+            ## LiaScript CSS – ${{ steps.version.outputs.tag }}
+
+            Built from commit [`${{ github.sha }}`](${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}).
+
+            ### CSS Files
+
+            | File | Raw URL |
+            |---|---|
+            | `university.css` | [`dist/university.css`](${{ github.server_url }}/${{ github.repository }}/raw/${{ steps.version.outputs.tag }}/dist/university.css) |
+            | `vocational.css` | [`dist/vocational.css`](${{ github.server_url }}/${{ github.repository }}/raw/${{ steps.version.outputs.tag }}/dist/vocational.css) |
+            | `n8n.css`        | [`dist/n8n.css`](${{ github.server_url }}/${{ github.repository }}/raw/${{ steps.version.outputs.tag }}/dist/n8n.css) |
+
+            ### Use in LiaScript
+
+            ```markdown
+            <!--
+            link: https://github.com/${{ github.repository }}/raw/${{ steps.version.outputs.tag }}/dist/university.css
+            -->
+            ```
+          files: dist/*.css
+          fail_on_unmatched_files: true
