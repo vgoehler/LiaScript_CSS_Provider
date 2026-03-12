@@ -1,0 +1,101 @@
+// =============================================================================
+// _typography.scss
+// Typography helpers and inline question/solution callouts.
+// =============================================================================
+
+.head {
+  font-size: x-large;
+  font-weight: bold;
+}
+
+.subhead {
+  font-size: large;
+  font-weight: bold;
+}
+
+// ── Inline icon helpers ───────────────────────────────────────────────────────
+
+%icon-prefix {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+
+  &::before {
+    display: inline-block;
+    width: 1.5em;
+    font-weight: bold;
+    flex-shrink: 0;
+    transform: translateY(0.15rem);
+  }
+}
+
+.question {
+  @extend %icon-prefix;
+
+  &::before {
+    content: "❓";
+  }
+}
+
+.solution {
+  @extend %icon-prefix;
+
+  &::before {
+    content: "💡";
+  }
+}
+
+// ── Image utilities ───────────────────────────────────────────────────────────
+
+.image-container {
+  width: 200px;
+  height: 200px;
+  border: 1px solid #ccc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background-color: #f8f8f8;
+
+  img {
+    width: fit-content;
+    height: fit-content;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+// ── Layout helpers ────────────────────────────────────────────────────────────
+
+.border {
+  border: 3px solid #ddd;
+  border-radius: 15px;
+  padding: 2rem;
+  margin: 2rem 0;
+}
+
+.highlight {
+  color: rgba(0, 38, 255, 1);
+  font-weight: bolder;
+}
+
+.group {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.large {
+  font-size: large;
+}
+
+.bold {
+  font-weight: bolder;
+}

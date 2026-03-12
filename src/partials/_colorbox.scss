@@ -1,0 +1,163 @@
+// =============================================================================
+// _colorbox.scss
+// Colorbox component – purpose-mapped colour boxes used in LiaScript courses.
+// =============================================================================
+
+@use 'config' as cfg;
+
+// ── Base component ────────────────────────────────────────────────────────────
+
+.colorbox {
+  min-width: cfg.$colorbox-min-width;
+  width: 30%;
+  padding: cfg.$colorbox-padding;
+  border-radius: cfg.$colorbox-border-radius;
+  margin: cfg.$colorbox-margin;
+  color: var(--color-text);
+  border: 1px solid rgba(var(--box-accent-rgb), 0.3);
+  border-left: 5px solid rgba(var(--box-accent-rgb), 1);
+}
+
+.colorbox__title {
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  margin-bottom: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 2rem;
+  letter-spacing: 0.5px;
+  color: rgb(var(--box-accent-rgb));
+  background: rgba(var(--box-accent-rgb), 0.15);
+  display: flex;
+  align-items: center;
+}
+
+// ── Purpose-based modifier classes ───────────────────────────────────────────
+
+.colorbox--info {
+  --box-accent-rgb: var(--box-info-accent);
+  background: rgb(var(--box-info-bg));
+}
+
+.colorbox--steps {
+  --box-accent-rgb: var(--box-steps-accent);
+  background: rgb(var(--box-steps-bg));
+}
+
+.colorbox--pros {
+  --box-accent-rgb: var(--box-pros-accent);
+  background: rgb(var(--box-pros-bg));
+}
+
+.colorbox--cons {
+  --box-accent-rgb: var(--box-cons-accent);
+  background: rgb(var(--box-cons-bg));
+}
+
+// Full-width danger / warning boxes
+.colorbox--danger,
+.colorbox--warning {
+  width: auto;
+}
+
+.colorbox--danger .colorbox__title::before {
+  content: "⚠️";
+  margin-right: 0.5em;
+  font-size: 1.1em;
+}
+
+.colorbox--warning .colorbox__title::before {
+  content: "🧭";
+  margin-right: 0.5em;
+  font-size: 1.1em;
+}
+
+// ── Legacy colour-name aliases (backwards-compatible) ────────────────────────
+
+.colorbox--orange {
+  background: rgb(var(--course-steps-bg-rgb));
+}
+
+.colorbox--orange > .colorbox__title {
+  background: rgb(var(--course-steps-title-bg-rgb));
+}
+
+.colorbox--light-orange {
+  background: rgb(var(--course-steps-light-bg-rgb));
+}
+
+.colorbox--light-orange > .colorbox__title {
+  background: rgb(var(--course-steps-light-title-bg-rgb));
+}
+
+.colorbox--blue {
+  background: rgb(var(--course-hints-bg-rgb));
+}
+
+.colorbox--blue > .colorbox__title {
+  background: rgb(var(--course-hints-title-bg-rgb));
+}
+
+.colorbox--light-blue {
+  background: rgb(var(--course-but-bg-rgb));
+}
+
+.colorbox--light-blue > .colorbox__title {
+  background: rgb(var(--course-but-title-bg-rgb));
+}
+
+.colorbox--hints {
+  background: rgb(var(--course-hints-bg-rgb));
+}
+
+.colorbox--hints > .colorbox__title {
+  background: rgb(var(--course-hints-title-bg-rgb));
+}
+
+.colorbox--but {
+  background: rgb(var(--course-but-bg-rgb));
+}
+
+.colorbox--but > .colorbox__title {
+  background: rgb(var(--course-but-title-bg-rgb));
+}
+
+.colorbox--light-green {
+  background: rgb(var(--course-errorwf-bg-rgb));
+  border: 1px solid rgb(var(--course-errorwf-accent-rgb));
+}
+
+.colorbox--light-green > .colorbox__title {
+  background: rgb(var(--course-errorwf-accent-rgb));
+  color: var(--color-text);
+}
+
+.colorbox--errorwf {
+  background: rgb(var(--course-errorwf-bg-rgb));
+  border: 1px solid rgb(var(--course-errorwf-accent-rgb));
+}
+
+.colorbox--errorwf > .colorbox__title {
+  background: rgb(var(--course-errorwf-accent-rgb));
+  color: var(--color-text);
+}
+
+.colorbox--green {
+  background: rgb(var(--course-batch-bg-rgb));
+  border: 1px solid rgb(var(--course-batch-accent-rgb));
+}
+
+.colorbox--green > .colorbox__title {
+  background: rgb(var(--course-batch-accent-rgb));
+  color: var(--color-text);
+}
+
+.colorbox--batch {
+  background: rgb(var(--course-batch-bg-rgb));
+  border: 1px solid rgb(var(--course-batch-accent-rgb));
+}
+
+.colorbox--batch > .colorbox__title {
+  background: rgb(var(--course-batch-accent-rgb));
+  color: var(--color-text);
+}

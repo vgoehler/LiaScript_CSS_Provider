@@ -1,0 +1,43 @@
+name: Build CSS
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "src/**"
+      - "package.json"
+      - "Makefile"
+  pull_request:
+    paths:
+      - "src/**"
+      - "package.json"
+      - "Makefile"
+
+jobs:
+  build:
+    name: Compile SCSS → CSS
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build all themes
+        run: npm run build
+
+      - name: Upload compiled CSS
+        uses: actions/upload-artifact@v4
+        with:
+          name: liascript-css-${{ github.sha }}
+          path: dist/
+          retention-days: 90

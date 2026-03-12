@@ -1,0 +1,15 @@
+{
+  "name": "liascript-css-provider",
+  "version": "1.0.0",
+  "description": "Central repository for LiaScript CSS files compiled from SCSS sources",
+  "scripts": {
+    "build": "sass --no-source-map src/themes/university.scss:dist/university.css src/themes/vocational.scss:dist/vocational.css src/themes/n8n.scss:dist/n8n.css",
+    "build:university": "sass --no-source-map src/themes/university.scss dist/university.css",
+    "build:vocational": "sass --no-source-map src/themes/vocational.scss dist/vocational.css",
+    "build:n8n": "sass --no-source-map src/themes/n8n.scss dist/n8n.css",
+    "watch": "sass --no-source-map --watch src/themes/university.scss:dist/university.css src/themes/vocational.scss:dist/vocational.css src/themes/n8n.scss:dist/n8n.css"
+  },
+  "devDependencies": {
+    "sass": "^1.98.0"
+  }
+}

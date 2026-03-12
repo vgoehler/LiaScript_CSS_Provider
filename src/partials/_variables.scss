@@ -1,0 +1,105 @@
+// =============================================================================
+// _variables.scss
+// CSS custom properties (CSS variables) for LiaScript themes.
+// Each theme file overrides these defaults to create a different look.
+// =============================================================================
+
+// Mixin that emits all CSS custom-property declarations inside :root
+// and the LiaScript dark-mode selector :root.lia-variant-dark.
+// Themes call this mixin after defining the Sass variable maps.
+
+// ── Light-mode defaults ──────────────────────────────────────────────────────
+
+// Light-mode CSS variable values (RGB triples as strings, no "rgb()")
+$light-vars: (
+  // Info / Hints – Blue
+  "box-info-bg":           "240, 249, 255",
+  "box-info-accent":       "14, 116, 144",
+
+  // Steps / Features – Amber/Gold
+  "box-steps-bg":          "255, 251, 235",
+  "box-steps-accent":      "180, 83, 9",
+
+  // Pros / Advantages – Green
+  "box-pros-bg":           "240, 253, 244",
+  "box-pros-accent":       "21, 128, 61",
+
+  // Cons / Disadvantages – Rose/Red
+  "box-cons-bg":           "254, 242, 242",
+  "box-cons-accent":       "185, 28, 28",
+
+  // Hints (legacy alias → same as info)
+  "course-hints-bg-rgb":       "207, 244, 252",
+  "course-hints-title-bg-rgb": "58, 146, 234",
+
+  // But box – lighter blue
+  "course-but-bg-rgb":         "240, 247, 255",
+  "course-but-title-bg-rgb":   "74, 144, 226",
+
+  // Note callout – mint
+  "course-note-bg-rgb":        "236, 253, 245",
+
+  // Error-workflow box
+  "course-errorwf-bg-rgb":     "236, 253, 245",
+  "course-errorwf-accent-rgb": "16, 185, 129",
+
+  // Batch box – stronger green
+  "course-batch-bg-rgb":       "220, 252, 231",
+  "course-batch-accent-rgb":   "5, 150, 105",
+
+  // Arrow list colours
+  "arrow-green":  "34, 197, 94",
+  "arrow-red":    "239, 68, 68",
+) !default;
+
+// Dark-mode CSS variable overrides
+$dark-vars: (
+  "box-info-bg":           "12, 34, 45",
+  "box-info-accent":       "34, 211, 238",
+
+  "box-steps-bg":          "38, 28, 0",
+  "box-steps-accent":      "251, 191, 36",
+
+  "box-pros-bg":           "10, 30, 18",
+  "box-pros-accent":       "74, 222, 128",
+
+  "box-cons-bg":           "40, 15, 15",
+  "box-cons-accent":       "248, 113, 113",
+
+  "course-hints-bg-rgb":       "0, 75, 87",
+  "course-hints-title-bg-rgb": "13, 59, 122",
+
+  "course-but-bg-rgb":         "18, 28, 40",
+  "course-but-title-bg-rgb":   "35, 82, 150",
+
+  "course-note-bg-rgb":        "22, 38, 32",
+
+  "course-errorwf-bg-rgb":     "22, 38, 32",
+  "course-errorwf-accent-rgb": "52, 211, 153",
+
+  "course-batch-bg-rgb":       "12, 40, 28",
+  "course-batch-accent-rgb":   "16, 185, 129",
+
+  "arrow-green":  "74, 222, 128",
+  "arrow-red":    "248, 113, 113",
+) !default;
+
+// ── Mixins ───────────────────────────────────────────────────────────────────
+
+/// Emit a map of variables as CSS custom properties.
+@mixin emit-vars($map) {
+  @each $name, $value in $map {
+    --#{$name}: #{$value};
+  }
+}
+
+/// Emit both light and dark variable sets inside :root selectors.
+@mixin theme-variables($light: $light-vars, $dark: $dark-vars) {
+  :root {
+    @include emit-vars($light);
+  }
+
+  :root.lia-variant-dark {
+    @include emit-vars($dark);
+  }
+}

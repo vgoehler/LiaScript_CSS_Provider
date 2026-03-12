@@ -1,0 +1,88 @@
+// =============================================================================
+// vocational.scss
+// Theme for vocational teaching (Ifi-DiAgnostiK-Project style).
+//
+// Lighter layout helpers, emoji bullet lists, image utilities.
+// No heavy institution-colour branding; stays neutral and accessible.
+// =============================================================================
+
+// ── Variable overrides ────────────────────────────────────────────────────────
+
+$light-vars: (
+  "box-info-bg":           "240, 249, 255",
+  "box-info-accent":       "14, 116, 144",
+
+  "box-steps-bg":          "255, 251, 235",
+  "box-steps-accent":      "180, 83, 9",
+
+  "box-pros-bg":           "240, 253, 244",
+  "box-pros-accent":       "21, 128, 61",
+
+  "box-cons-bg":           "254, 242, 242",
+  "box-cons-accent":       "185, 28, 28",
+
+  "course-hints-bg-rgb":       "207, 244, 252",
+  "course-hints-title-bg-rgb": "58, 146, 234",
+
+  "course-but-bg-rgb":         "240, 247, 255",
+  "course-but-title-bg-rgb":   "74, 144, 226",
+
+  "course-note-bg-rgb":        "236, 253, 245",
+
+  "course-errorwf-bg-rgb":     "236, 253, 245",
+  "course-errorwf-accent-rgb": "16, 185, 129",
+
+  "course-batch-bg-rgb":       "220, 252, 231",
+  "course-batch-accent-rgb":   "5, 150, 105",
+
+  "arrow-green":  "34, 197, 94",
+  "arrow-red":    "239, 68, 68",
+);
+
+$dark-vars: (
+  "box-info-bg":           "12, 34, 45",
+  "box-info-accent":       "34, 211, 238",
+
+  "box-steps-bg":          "38, 28, 0",
+  "box-steps-accent":      "251, 191, 36",
+
+  "box-pros-bg":           "10, 30, 18",
+  "box-pros-accent":       "74, 222, 128",
+
+  "box-cons-bg":           "40, 15, 15",
+  "box-cons-accent":       "248, 113, 113",
+
+  "course-hints-bg-rgb":       "0, 75, 87",
+  "course-hints-title-bg-rgb": "13, 59, 122",
+
+  "course-but-bg-rgb":         "18, 28, 40",
+  "course-but-title-bg-rgb":   "35, 82, 150",
+
+  "course-note-bg-rgb":        "22, 38, 32",
+
+  "course-errorwf-bg-rgb":     "22, 38, 32",
+  "course-errorwf-accent-rgb": "52, 211, 153",
+
+  "course-batch-bg-rgb":       "12, 40, 28",
+  "course-batch-accent-rgb":   "16, 185, 129",
+
+  "arrow-green":  "74, 222, 128",
+  "arrow-red":    "248, 113, 113",
+);
+
+// ── Import shared partials ────────────────────────────────────────────────────
+
+@use '../partials/variables' as vars with (
+  $light-vars: $light-vars,
+  $dark-vars:  $dark-vars
+);
+
+@use '../partials/flex';
+@use '../partials/colorbox';
+@use '../partials/typography';
+@use '../partials/lists';
+@use '../partials/callouts';
+
+// ── Emit CSS custom properties ────────────────────────────────────────────────
+
+@include vars.theme-variables($light-vars, $dark-vars);
