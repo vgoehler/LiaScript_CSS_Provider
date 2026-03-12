@@ -1,0 +1,26 @@
+// =============================================================================
+// _callouts.scss
+// LiaScript callout component styles.
+// =============================================================================
+
+.lia-callout {
+  padding: 0.6rem 0.9rem;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.lia-callout--note {
+  background: rgb(var(--course-note-bg-rgb));
+  width: 50%;
+}
+
+.lia-callout--question {
+  background: rgb(var(--box-steps-bg));
+  width: 50%;
+
+  &::before {
+    content: "❓";
+    margin-right: 0.5em;
+    font-size: 1.1em;
+  }
+}

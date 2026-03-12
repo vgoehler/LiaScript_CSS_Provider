@@ -1,0 +1,79 @@
+// =============================================================================
+// _lists.scss
+// Styled list variants for LiaScript courses.
+// =============================================================================
+
+// ── Arrow list ────────────────────────────────────────────────────────────────
+
+.arrow-list {
+  list-style-type: none;
+  padding-left: 1.5rem;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 0.5rem;
+
+    &::before {
+      content: "➡";
+      display: inline-block;
+      width: 1.5em;
+      font-weight: bold;
+      flex-shrink: 0;
+      transform: translateY(0.15rem);
+    }
+  }
+}
+
+// Colour modifiers for arrow lists
+.arrows-green li::before {
+  color: rgb(var(--arrow-green));
+}
+
+.arrows-red li::before {
+  color: rgb(var(--arrow-red));
+}
+
+// ── Numbered list with bold, coloured markers ─────────────────────────────────
+
+.styled-list {
+  list-style-type: decimal;
+  padding-left: 25px;
+
+  li {
+    margin-bottom: 10px;
+
+    &::marker {
+      font-weight: bold;
+      color: green;
+    }
+  }
+}
+
+// ── Emoji bullet lists ────────────────────────────────────────────────────────
+
+// Map of class-name → emoji content
+$emoji-lists: (
+  "thumbup":    "👍",
+  "checkmark":  "✔️ ",
+  "book":       "📘 ",
+  "bluefolder": "🟦 ",
+  "intdes":     "👨🏫 ",
+  "blueball":   "🔵 ",
+  "hash":       "#️⃣ ",
+) !default;
+
+@each $class, $emoji in $emoji-lists {
+  ul.#{$class} li::marker {
+    content: $emoji;
+  }
+
+  ul.#{$class} li {
+    font-weight: bold;
+  }
+}
+
+// checkmark items should not be bold by default
+ul.checkmark li {
+  font-weight: normal;
+}

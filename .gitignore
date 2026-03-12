@@ -1,0 +1,9 @@
+# Node
+node_modules/
+npm-debug.log*
+
+# Editor / OS artefacts
+.DS_Store
+.idea/
+*.swp
+*.swo

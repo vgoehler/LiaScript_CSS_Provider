@@ -1,0 +1,99 @@
+// =============================================================================
+// n8n.scss
+// Theme for n8n course (vgoehler/introduction-to-n8n style).
+//
+// Warm amber/orange colour palette with green batch and mint callouts.
+// Supports light and dark modes.
+// =============================================================================
+
+// ── Variable overrides ────────────────────────────────────────────────────────
+
+$light-vars: (
+  "box-info-bg":           "207, 244, 252",
+  "box-info-accent":       "58, 146, 234",
+
+  "box-steps-bg":          "255, 243, 191",
+  "box-steps-accent":      "232, 137, 26",
+
+  "box-pros-bg":           "236, 253, 245",
+  "box-pros-accent":       "16, 185, 129",
+
+  "box-cons-bg":           "254, 242, 242",
+  "box-cons-accent":       "185, 28, 28",
+
+  // n8n uses legacy colour-name aliases
+  "course-steps-bg-rgb":            "255, 243, 191",
+  "course-steps-title-bg-rgb":      "232, 137, 26",
+  "course-steps-light-bg-rgb":      "255, 248, 230",
+  "course-steps-light-title-bg-rgb":"245, 176, 65",
+
+  "course-hints-bg-rgb":       "207, 244, 252",
+  "course-hints-title-bg-rgb": "58, 146, 234",
+
+  "course-but-bg-rgb":         "240, 247, 255",
+  "course-but-title-bg-rgb":   "74, 144, 226",
+
+  "course-note-bg-rgb":        "236, 253, 245",
+
+  "course-errorwf-bg-rgb":     "236, 253, 245",
+  "course-errorwf-accent-rgb": "16, 185, 129",
+
+  "course-batch-bg-rgb":       "220, 252, 231",
+  "course-batch-accent-rgb":   "5, 150, 105",
+
+  "arrow-green":  "34, 197, 94",
+  "arrow-red":    "239, 68, 68",
+);
+
+$dark-vars: (
+  "box-info-bg":           "8, 64, 84",
+  "box-info-accent":       "24, 78, 150",
+
+  "box-steps-bg":          "85, 65, 0",
+  "box-steps-accent":      "153, 81, 0",
+
+  "box-pros-bg":           "12, 40, 28",
+  "box-pros-accent":       "16, 185, 129",
+
+  "box-cons-bg":           "40, 15, 15",
+  "box-cons-accent":       "248, 113, 113",
+
+  "course-steps-bg-rgb":            "85, 65, 0",
+  "course-steps-title-bg-rgb":      "153, 81, 0",
+  "course-steps-light-bg-rgb":      "60, 50, 20",
+  "course-steps-light-title-bg-rgb":"190, 130, 50",
+
+  "course-hints-bg-rgb":       "8, 64, 84",
+  "course-hints-title-bg-rgb": "24, 78, 150",
+
+  "course-but-bg-rgb":         "25, 38, 55",
+  "course-but-title-bg-rgb":   "45, 95, 170",
+
+  "course-note-bg-rgb":        "14, 45, 35",
+
+  "course-errorwf-bg-rgb":     "14, 45, 35",
+  "course-errorwf-accent-rgb": "52, 211, 153",
+
+  "course-batch-bg-rgb":       "12, 40, 28",
+  "course-batch-accent-rgb":   "16, 185, 129",
+
+  "arrow-green":  "74, 222, 128",
+  "arrow-red":    "248, 113, 113",
+);
+
+// ── Import shared partials ────────────────────────────────────────────────────
+
+@use '../partials/variables' as vars with (
+  $light-vars: $light-vars,
+  $dark-vars:  $dark-vars
+);
+
+@use '../partials/flex';
+@use '../partials/colorbox';
+@use '../partials/typography';
+@use '../partials/lists';
+@use '../partials/callouts';
+
+// ── Emit CSS custom properties ────────────────────────────────────────────────
+
+@include vars.theme-variables($light-vars, $dark-vars);

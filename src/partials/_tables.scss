@@ -1,0 +1,23 @@
+// =============================================================================
+// _tables.scss
+// Table styles for LiaScript courses (university theme).
+// Requires CSS variables: --tu-blau, --text-header, --row-even.
+// =============================================================================
+
+// Colour the header row
+table thead tr th {
+  background-color: rgb(var(--tu-blau)) !important;
+  color: rgb(var(--text-header)) !important;
+}
+
+// Accent the first column
+table tbody tr td:first-child {
+  background-color: rgba(var(--tu-blau), 0.1);
+  border-left: 4px solid rgb(var(--tu-blau));
+  font-weight: bold;
+}
+
+// Zebra-stripe even rows
+table tbody tr:nth-child(even) {
+  background-color: rgb(var(--row-even));
+}

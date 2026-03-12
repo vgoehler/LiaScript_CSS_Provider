@@ -1,0 +1,14 @@
+// =============================================================================
+// _config.scss
+// Sass design-token variables used by the structural partials.
+// Override these with `@use 'config' with (...)` before importing partials.
+// =============================================================================
+
+$flex-gap:               20px    !default;
+$flex-min-width:         200px   !default;
+$flex-mobile-breakpoint: 600px   !default;
+
+$colorbox-min-width:     400px   !default;
+$colorbox-padding:       12px    !default;
+$colorbox-border-radius: 6px     !default;
+$colorbox-margin:        10px    !default;

@@ -1,0 +1,40 @@
+// =============================================================================
+// _flex.scss
+// Responsive flex-container utilities for LiaScript layouts.
+// =============================================================================
+
+@use 'config' as cfg;
+
+.flex-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: cfg.$flex-gap;
+}
+
+// Base flex child (default weight 4)
+.flex-child {
+  flex: 4;
+  margin-right: cfg.$flex-gap;
+  min-width: cfg.$flex-min-width;
+}
+
+// Weighted flex children
+@for $i from 1 through 4 {
+  .flex-child-#{$i} {
+    flex: $i;
+    margin-right: cfg.$flex-gap;
+    min-width: cfg.$flex-min-width;
+  }
+}
+
+// Stack all children on very narrow viewports
+@media (max-width: cfg.$flex-mobile-breakpoint) {
+  @for $i from 1 through 4 {
+    .flex-child-#{$i} {
+      flex: 100%;
+      margin-right: 0;
+      min-width: cfg.$flex-min-width;
+    }
+  }
+}
